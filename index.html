@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuizPulse</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Floating orbs background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- INTRO SCREEN -->
+    <div class="screen" id="intro-screen">
+      <div class="intro-card">
+        <div class="logo-icon">⚡</div>
+        <h1 class="brand">QuizPulse</h1>
+        <p class="tagline">Test your knowledge.<br/>Beat your best score.</p>
+        <div class="stats-row">
+          <div class="stat"><span class="stat-num">10</span><span class="stat-label">Questions</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">Options</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Replays</span></div>
+        </div>
+        <button class="btn-primary" id="start-btn">Start Quiz</button>
+      </div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div class="screen hidden" id="quiz-screen">
+      <div class="quiz-card">
+        <div class="quiz-header">
+          <div class="progress-info">
+            <span class="q-label">Question</span>
+            <span class="q-counter"><span id="current-q">1</span> / <span id="total-q">10</span></span>
+          </div>
+          <div class="score-badge">Score: <span id="live-score">0</span></div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="category-pill" id="category-pill">General Knowledge</div>
+
+        <div class="question-wrap" id="question-wrap">
+          <p class="question-text" id="question-text">Loading question...</p>
+        </div>
+
+        <div class="options-grid" id="options-grid"></div>
+
+        <div class="feedback-bar hidden" id="feedback-bar">
+          <span class="feedback-icon" id="feedback-icon"></span>
+          <span class="feedback-msg" id="feedback-msg"></span>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn-next hidden" id="next-btn">Next →</button>
+          <button class="btn-submit hidden" id="submit-btn">Submit Quiz ✓</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="screen hidden" id="result-screen">
+      <div class="result-card">
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <h2 class="result-title" id="result-title">Excellent!</h2>
+        <p class="result-sub">You scored</p>
+        <div class="score-circle">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="ring-fill" id="score-ring-fill" cx="60" cy="60" r="50"/>
+          </svg>
+          <div class="score-text">
+            <span class="score-big" id="final-score">0</span>
+            <span class="score-denom">/10</span>
+          </div>
+        </div>
+        <p class="result-msg" id="result-msg">Outstanding performance!</p>
+        <div class="result-breakdown" id="result-breakdown"></div>
+        <button class="btn-primary" id="restart-btn">Play Again ↺</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
